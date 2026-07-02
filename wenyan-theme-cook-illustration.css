@@ -1,0 +1,302 @@
+/**
+ * 文颜自定义主题 · cook-illustration（手绘贴纸风）
+ * 设计语言移植自 MyCookLikeHOC 的 cook-illustration-ui skill
+ * https://github.com/Moonofweisheng/MyCookLikeHOC/tree/main/.agents/skills/cook-illustration-ui
+ *
+ * 风格要点：粗墨线边框 + 块状偏移阴影 + 暖纸背景 + 饱和点缀色 + 粗体标题。
+ *
+ * 适配说明：
+ * 1. 原设计 token 挂在 uni-app 的 src/App.vue，这里编译进 #wenyan 作用域。
+ * 2. 原用 rpx（移动端）单位，文颜面向公众号图文，统一换算为 px。
+ * 3. 偏移阴影是本风格标志，坚持用「实心偏移」而非模糊阴影。
+ * 4. 标注「仅预览」的 :hover / :active 在微信公众号会被过滤，不影响静态排版。
+ */
+
+/* ============ 设计 token ============ */
+#wenyan {
+  --cook-bg: #fff6f7;
+  --cook-paper: #fffef9;
+  --cook-surface-2: #f1fbff;
+  --cook-image-bg: #f1eadf;
+  --cook-ink: #2f2f2d;
+  --cook-text: #241f1a;
+  --cook-text-soft: #51483f;
+  --cook-text-muted: #877b70;
+  --cook-border: #e9dfd5;
+  --cook-primary: #83c63f;
+  --cook-primary-strong: #4f8425;
+  --cook-primary-soft: #f0ffd9;
+  --cook-danger: #e45f51;
+  --cook-danger-soft: #ffe8e3;
+  --cook-blue: #3f7df0;
+  --cook-blue-soft: #eaf4ff;
+  --cook-yellow: #ffd95c;
+  --cook-yellow-soft: #fff8d9;
+
+  font-family: var(--sans-serif-font, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--cook-text);
+  letter-spacing: 0.3px;
+  background-color: var(--cook-bg);
+  /* 暖纸淡网格 */
+  background-image:
+    linear-gradient(90deg, rgba(47, 47, 45, 0.035) 2px, rgba(0, 0, 0, 0) 2px),
+    linear-gradient(360deg, rgba(47, 47, 45, 0.035) 2px, rgba(0, 0, 0, 0) 2px);
+  background-size: 26px 26px;
+  background-position: center center;
+}
+
+/* ============ 标题：粗体 + 贴纸块 ============ */
+#wenyan h1,
+#wenyan h2,
+#wenyan h3,
+#wenyan h4,
+#wenyan h5,
+#wenyan h6 {
+  position: relative;
+  margin-top: 1.6em;
+  margin-bottom: 0.8em;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--cook-ink);
+}
+
+/* h1：整块贴纸标题，居中，粗墨线 + 偏移阴影 */
+#wenyan h1 {
+  font-size: 28px;
+  text-align: center;
+  padding: 16px 20px;
+  border: 4px solid var(--cook-ink);
+  border-radius: 18px;
+  background: var(--cook-yellow);
+  box-shadow: 6px 6px 0 var(--cook-ink);
+}
+
+/* h2：左侧粗墨块 + 底部墨线 */
+#wenyan h2 {
+  font-size: 23px;
+  padding: 6px 14px;
+  border: 3px solid var(--cook-ink);
+  border-radius: 14px;
+  background: var(--cook-primary-soft);
+  box-shadow: 5px 5px 0 var(--cook-ink);
+}
+
+/* h3：左侧粗墨竖条 */
+#wenyan h3 {
+  font-size: 20px;
+  padding-left: 14px;
+  border-left: 8px solid var(--cook-primary);
+}
+#wenyan h3::before {
+  content: "🍳";
+  margin-right: 6px;
+}
+
+#wenyan h4 {
+  font-size: 18px;
+  padding-left: 12px;
+  border-left: 6px solid var(--cook-blue);
+}
+
+#wenyan h5 { font-size: 16px; }
+#wenyan h6 { font-size: 15px; color: var(--cook-text-muted); }
+
+/* ============ 段落 ============ */
+#wenyan p {
+  margin: 1em 0;
+  color: var(--cook-text-soft);
+}
+
+/* ============ 行内强调 ============ */
+#wenyan strong {
+  font-weight: 900;
+  color: var(--cook-ink);
+  background: linear-gradient(180deg, transparent 60%, var(--cook-yellow) 60%);
+  padding: 0 2px;
+}
+
+#wenyan em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--cook-primary-strong);
+}
+
+#wenyan del {
+  color: var(--cook-text-muted);
+}
+
+/* ============ 链接：蓝底墨框贴纸 ============ */
+#wenyan a {
+  color: var(--cook-blue);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 2px solid var(--cook-blue);
+  padding: 0 1px;
+}
+
+/* ============ 引用块：便签贴纸 ============ */
+#wenyan blockquote {
+  position: relative;
+  margin: 1.4em 0;
+  padding: 14px 16px 14px 18px;
+  border: 3px solid var(--cook-ink);
+  border-radius: 16px;
+  background: var(--cook-blue-soft);
+  box-shadow: 5px 5px 0 var(--cook-ink);
+  color: var(--cook-text-soft);
+}
+#wenyan blockquote::before {
+  content: "📌";
+  margin-right: 6px;
+}
+#wenyan blockquote p {
+  margin: 0.3em 0;
+  color: var(--cook-text-soft);
+}
+
+/* ============ 列表 ============ */
+#wenyan ul,
+#wenyan ol {
+  margin: 1em 0;
+  padding-left: 1.6em;
+}
+#wenyan li {
+  margin-bottom: 0.5em;
+}
+
+/* 无序列表：墨点贴纸标记 */
+#wenyan ul {
+  list-style: none;
+  padding-left: 1.4em;
+}
+#wenyan ul > li {
+  position: relative;
+}
+#wenyan ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.2em;
+  top: 0.62em;
+  width: 10px;
+  height: 10px;
+  background: var(--cook-primary);
+  border: 2px solid var(--cook-ink);
+  border-radius: 3px;
+}
+
+/* 有序列表：圆形墨框编号贴纸 */
+#wenyan ol {
+  list-style: none;
+  counter-reset: cook-counter;
+  padding-left: 2em;
+}
+#wenyan ol > li {
+  position: relative;
+  counter-increment: cook-counter;
+}
+#wenyan ol > li::before {
+  content: counter(cook-counter);
+  position: absolute;
+  left: -2em;
+  top: 0.15em;
+  width: 1.4em;
+  height: 1.4em;
+  line-height: 1.4em;
+  text-align: center;
+  font-weight: 900;
+  font-size: 0.85em;
+  color: var(--cook-ink);
+  background: var(--cook-yellow);
+  border: 2px solid var(--cook-ink);
+  border-radius: 50%;
+}
+
+/* ============ 行内代码：黄底墨框 ============ */
+#wenyan p code,
+#wenyan li code {
+  font-family: var(--monospace-font, Menlo, Monaco, Consolas, "Courier New", monospace);
+  background: var(--cook-yellow-soft);
+  color: var(--cook-danger);
+  border: 2px solid var(--cook-ink);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.85em;
+}
+
+/* ============ 代码块：墨框纸面 + 顶部标签 ============ */
+#wenyan pre {
+  position: relative;
+  margin: 1.5em 0;
+  padding: 16px;
+  border: 3px solid var(--cook-ink);
+  border-radius: 14px;
+  background: var(--cook-paper);
+  box-shadow: 6px 6px 0 var(--cook-ink);
+  overflow-x: auto;
+}
+#wenyan pre code {
+  font-family: var(--monospace-font, Menlo, Monaco, Consolas, "Courier New", monospace);
+  display: block;
+  color: var(--cook-text);
+  font-size: 14px;
+  line-height: 1.7;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+/* ============ 分割线：墨点虚线 ============ */
+#wenyan hr {
+  margin: 2em 0;
+  border: none;
+  height: 4px;
+  background-image: linear-gradient(90deg, var(--cook-ink) 40%, transparent 40%);
+  background-size: 18px 4px;
+  background-repeat: repeat-x;
+}
+
+/* ============ 表格：墨框贴纸 ============ */
+#wenyan table {
+  margin: 1.5em 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  border: 3px solid var(--cook-ink);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--cook-ink);
+}
+#wenyan table th,
+#wenyan table td {
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--cook-border);
+  border-right: 2px solid var(--cook-border);
+  text-align: left;
+}
+#wenyan table th:last-child,
+#wenyan table td:last-child {
+  border-right: none;
+}
+#wenyan table tr:last-child td {
+  border-bottom: none;
+}
+#wenyan table thead th {
+  background: var(--cook-primary);
+  color: #fff;
+  font-weight: 900;
+  border-bottom: 3px solid var(--cook-ink);
+}
+#wenyan table tbody tr:nth-child(even) {
+  background: var(--cook-surface-2);
+}
+
+/* ============ 图片：墨框贴纸 ============ */
+#wenyan img {
+  max-width: 100%;
+  border: 3px solid var(--cook-ink);
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 var(--cook-ink);
+  background: var(--cook-image-bg);
+}
